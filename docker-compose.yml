@@ -1,0 +1,26 @@
+﻿services:
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: jaeger
+    ports:
+      - "16686:16686"
+      - "4317:4317"
+      - "4318:4318"
+    networks:
+      - devops-net
+
+  api:
+    build: .
+    container_name: api-pedidos
+    ports:
+      - "8000:8000"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4318/v1/traces
+    depends_on:
+      - jaeger
+    networks:
+      - devops-net
+
+networks:
+  devops-net:
+    driver: bridge
