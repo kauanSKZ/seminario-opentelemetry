@@ -1,18 +1,32 @@
 # API de Pedidos — Observabilidade (OpenTelemetry + Jaeger) & DevOps CI/CD
 
-Projeto unificado de **Seminário e Projeto Final** demonstrando instrumentação distribuída com **OpenTelemetry + Jaeger** integrada a uma API REST em **FastAPI**, containerização com **Docker Compose** e esteira automatizada **CI/CD + DevSecOps** no **GitHub Actions**.
+Projeto unificado de **Seminário e Projeto Final** que demonstra a aplicação prática de **Observabilidade Distribuída** com **OpenTelemetry e Jaeger** integrada a uma API REST de gerenciamento de pedidos em **FastAPI**, com containerização via **Docker Compose** e esteira automatizada de **CI/CD + DevSecOps** no **GitHub Actions**.
 
-## Arquitetura do Sistema
+---
 
-- **API REST (FastAPI):** Endpoints de monitoramento (`/health`) e gerenciamento de pedidos (`/api/v1/pedidos`).
-- **Observabilidade (OpenTelemetry + Jaeger):** Rastreamento distribuído com spans hierárquicos (`processar_pedido` -> `validar_estoque` e `processar_pagamento`) exportados via OTLP/HTTP.
-- **Containerização (Docker & Docker Compose):** Imagem executada com usuário não-root (`appuser`) e orquestração completa em rede isolada.
-- **Esteira CI/CD (GitHub Actions):**
-  - Análise estática de segurança (**Bandit** - DevSecOps).
-  - Execução de testes automatizados (**Pytest**).
-  - Build e publicação automática da imagem no **GitHub Container Registry (GHCR)**.
+## Integrantes do Grupo
 
-## Como Executar com Docker Compose
+- **Kauan Rodrigues** (`@kauanSKZ`)
+- **Vinicius** (`@Vinicius54682`)
+
+---
+
+## Tecnologias e Ferramentas Utilizadas
+
+- **Linguagem & Framework:** Python 3.12, FastAPI, Uvicorn, Pydantic
+- **Observabilidade:** OpenTelemetry SDK/API, OTLP/HTTP Exporter, Jaeger All-in-One
+- **Testes Automatizados:** Pytest, FastAPI TestClient (`httpx`)
+- **Segurança (DevSecOps):** Bandit (SAST — análise estática de vulnerabilidades)
+- **Containerização & Orquestração:** Docker (multi-stage/não-root com `appuser`) e Docker Compose
+- **CI/CD & Registro de Artefatos:** GitHub Actions e GitHub Container Registry (`GHCR`)
+
+---
+
+## Instruções para Executar a Aplicação e Testar a API
+
+### 1. Subindo o ambiente com Docker Compose
+
+Na raiz do projeto, execute:
 
 ```bash
 docker compose up -d --build
